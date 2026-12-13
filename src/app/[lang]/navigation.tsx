@@ -3,27 +3,34 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useState } from 'react'
-export default function Navigation() {
+import type { Lang } from '../../lib/locale'
+export default function Navigation({ lang }: { lang: Lang }) {
+  const es = lang === 'es'
+  const other = es ? 'en' : 'es'
   const path = usePathname()
   const [open, toggle] = useState(false)
   return (
     <header>
       <div className="wrap bar">
-        <Link href="/" className="brand" onClick={() => toggle(false)}>
+        <Link href={'/' + lang} className="brand" onClick={() => toggle(false)}>
           <b>&lt;ym/&gt;</b> Yoelvis Mulen
         </Link>
         <nav className={open ? 'open' : ''}>
           {Object.entries({
-            '/': 'Inicio',
+            '': es ? 'Inicio' : 'Home',
             '/blog': 'Blog',
             '/videos': 'Videos',
-            '/about': 'Sobre mí',
+            '/about': es ? 'Sobre mí' : 'About',
           }).map(([url, name]) => (
             <Link
               key={url}
-              href={url}
+              href={'/' + lang + url}
               aria-current={
-                (url === '/' ? path === url : path.startsWith(url))
+                (
+                  url === ''
+                    ? path === '/' + lang
+                    : path.startsWith('/' + lang + url)
+                )
                   ? 'page'
                   : undefined
               }
@@ -34,7 +41,25 @@ export default function Navigation() {
           ))}
         </nav>
         <button
-          aria-label="Cambiar tema"
+          className="language"
+          aria-label={es ? 'Switch to English' : 'Cambiar a español'}
+          onClick={() => {
+            document.cookie =
+              'language=' + other + '; Path=/; Max-Age=31536000; SameSite=Lax'
+            window.location.assign(
+              '/' +
+                other +
+                path.slice(3) +
+                window.location.search +
+                window.location.hash,
+            )
+          }}
+        >
+          <span data-active={!es}>EN</span>
+          <span data-active={es}>ES</span>
+        </button>
+        <button
+          aria-label={es ? 'Cambiar tema' : 'Change theme'}
           onClick={() => {
             const light = document.documentElement.classList.toggle('light')
             localStorage.theme = light ? 'light' : 'dark'
@@ -45,7 +70,7 @@ export default function Navigation() {
         </button>
         <button
           className="menu"
-          aria-label="Menú"
+          aria-label={es ? 'Menú' : 'Menu'}
           aria-expanded={open}
           onClick={() => toggle(!open)}
         >

@@ -4,9 +4,11 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 export default function Library({
+  lang,
   tags,
   videos,
 }: {
+  lang: 'en' | 'es'
   tags: string[]
   videos: {
     id: string
@@ -17,6 +19,8 @@ export default function Library({
     descriptionTags: string[]
   }[]
 }) {
+  const es = lang === 'es'
+  const base = '/' + lang + '/videos'
   const tag = useSearchParams().get('tags')
   const [query, set] = useState('')
   const filtered = videos.filter(
@@ -28,37 +32,44 @@ export default function Library({
     <>
       <input
         type="search"
-        aria-label="Buscar videos"
-        placeholder="Buscar videos…"
+        aria-label={es ? 'Buscar videos' : 'Search videos'}
+        placeholder={es ? 'Buscar videos…' : 'Search videos…'}
         value={query}
         onChange={(e) => set(e.target.value)}
       />
       <details>
         <summary>
-          {tag ? '#' + tag : 'Filtrar por tema'} · {filtered.length} videos
+          {tag ? '#' + tag : es ? 'Filtrar por tema' : 'Filter by topic'} ·{' '}
+          {filtered.length} videos
         </summary>
-        <Link href="/videos">Todos </Link>
+        <Link href={base}>{es ? 'Todos' : 'All'} </Link>
         {tags.map((t) => (
-          <Link key={t} href={'/videos?tags=' + t}>
+          <Link key={t} href={base + '?tags=' + t}>
             {' '}
             #{t}{' '}
           </Link>
         ))}
       </details>
-      {tag && <Link href="/videos">Quitar filtro ×</Link>}
+      {tag && (
+        <Link href={base}>{es ? 'Quitar filtro' : 'Clear filter'} ×</Link>
+      )}
       <div className="cards">
         {filtered.map((v) => (
-          <Link key={v.id} href={'/videos/' + v.slug} className="card">
+          <Link key={v.id} href={base + '/' + v.slug} className="card">
             <Image src={v.image} unoptimized alt="" width={320} height={180} />
             <section>
-              <h3>{v.title}</h3>
+              <h3 lang="es">{v.title}</h3>
               <small>{v.duration}</small>
             </section>
           </Link>
         ))}
       </div>
       {!filtered.length && (
-        <p>Sin resultados. Prueba con otro tema o término.</p>
+        <p>
+          {es
+            ? 'Sin resultados. Prueba con otro tema o término.'
+            : 'No results. Try another topic or search term.'}
+        </p>
       )}
     </>
   )

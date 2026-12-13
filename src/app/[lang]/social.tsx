@@ -45,7 +45,7 @@ export function Portrait() {
       <div className="photo">
         <Image
           src="/profile.png"
-          alt="Yoelvis Mulen con su teclado"
+          alt="Yoelvis Mulen"
           width={450}
           height={450}
           priority

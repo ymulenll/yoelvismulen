@@ -502,3 +502,38 @@ hr {
     gap: 16px;
   }
 }
+.language {
+  gap: 2px;
+  padding: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.language span {
+  padding: 5px;
+  border-radius: 6px;
+}
+.language [data-active='true'] {
+  color: var(--bg);
+  background: var(--accent);
+}
+.language + button {
+  margin-left: 0;
+}
+@media (max-width: 900px) {
+  .bar {
+    gap: 7px;
+  }
+  .language {
+    margin-left: auto;
+  }
+}
+@media (max-width: 420px) {
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .brand b {
+    font-size: 22px;
+  }
+}
