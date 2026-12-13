@@ -1,9 +1,10 @@
 import {
+  legacyVideoTarget,
   getAllYouTubeVideoSlugs,
   getYouTubeVideoData,
 } from '../../../lib/videos'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 type Props = { params: Promise<{ slug: string }> }
 export function generateStaticParams() {
   return getAllYouTubeVideoSlugs().map((slug) => ({ slug }))
@@ -12,7 +13,13 @@ export async function generateMetadata({ params }: Props) {
   return { title: getYouTubeVideoData((await params).slug)?.title }
 }
 export default async function Video({ params }: Props) {
-  const v = getYouTubeVideoData((await params).slug) ?? notFound()
+  const { slug } = await params
+  const v = getYouTubeVideoData(slug)
+  if (!v) {
+    const target = legacyVideoTarget(slug)
+    if (target) permanentRedirect('/videos/' + target)
+    notFound()
+  }
   return (
     <article>
       <Link href="/videos">← Videos</Link>

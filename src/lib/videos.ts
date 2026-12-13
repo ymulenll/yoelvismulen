@@ -12,6 +12,7 @@ export interface YTVideo {
   descriptionTags: string[]
   duration: string
   embedHtml: string
+  legacySlug: string
   slug: string
 }
 
@@ -38,7 +39,7 @@ const mapYouTubeVideos = (): YTVideo[] => {
       player: { embedHtml },
     }) => {
       const descriptionTags = extractDescriptionTags(description)
-      const slug = slugify(title, {
+      const legacySlug = slugify(title, {
         lower: true,
         locale: 'es',
         remove: /[*+~.,()'"!:@]/g,
@@ -54,9 +55,11 @@ const mapYouTubeVideos = (): YTVideo[] => {
         duration,
         embedHtml,
         descriptionTags,
-        slug,
+        legacySlug,
+        slug:
+          legacySlug.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || id,
       }
-    }
+    },
   )
 
   return snippets
@@ -64,7 +67,7 @@ const mapYouTubeVideos = (): YTVideo[] => {
 
 const extractDescriptionTags = (description: string) => {
   const tags = [...description.matchAll(/[ \n]#(\w+)/g)].map(
-    (value) => value[1]
+    (value) => value[1],
   )
   const uniqTags = uniq(tags)
 
@@ -93,4 +96,18 @@ export function getAllYouTubeVideoSlugs(): string[] {
 
 export function getYouTubeVideoData(slug: string) {
   return youTubeVideos.find((video) => video.slug === slug)
+}
+
+// Old links containing ? or # reached the server only up to that character.
+export function legacyVideoTarget(segment: string) {
+  let path: string
+  try {
+    path = decodeURIComponent(segment)
+  } catch {
+    return undefined
+  }
+  return youTubeVideos.find(
+    ({ legacySlug }) =>
+      path === legacySlug || path === legacySlug.split(/[?#]/)[0],
+  )?.slug
 }
