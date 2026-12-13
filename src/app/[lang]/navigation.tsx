@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useState } from 'react'
 import type { Lang } from '../../lib/locale'
@@ -8,6 +8,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
   const es = lang === 'es'
   const other = es ? 'en' : 'es'
   const path = usePathname()
+  const router = useRouter()
   const [open, toggle] = useState(false)
   return (
     <header>
@@ -46,7 +47,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
           onClick={() => {
             document.cookie =
               'language=' + other + '; Path=/; Max-Age=31536000; SameSite=Lax'
-            window.location.assign(
+            router.push(
               '/' +
                 other +
                 path.slice(3) +
