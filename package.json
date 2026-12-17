@@ -1,43 +1,32 @@
 {
   "name": "yoelvismulen",
-  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3500",
-    "debug": "cross-env NODE_OPTIONS='--inspect' next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src/app src/lib",
     "updateData": "node src/data/updateData.js",
-    "updateDataLocally": "nodenv --env .env.local src/data/updateData.js"
+    "updateDataLocally": "node --env-file=.env.local src/data/updateData.js"
   },
   "dependencies": {
-    "@n8tb1t/use-scroll-position": "^2.0.3",
-    "@react-spring/web": "^9.5.5",
-    "classnames": "^2.3.2",
-    "dayjs": "^1.11.5",
-    "html-react-parser": "^3.0.4",
-    "next": "^12.3.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-player": "^2.11.0",
-    "slugify": "^1.6.5"
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "simple-icons": "^16.41.0",
+    "slugify": "^1.6.9"
   },
   "devDependencies": {
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "@tailwindcss/line-clamp": "^0.4.2",
-    "@types/node": "^22.x",
-    "@types/react": "^18.0.21",
-    "autoprefixer": "^10.4.12",
-    "cross-env": "^7.0.3",
-    "eslint": "^8.24.0",
-    "eslint-config-next": "^12.3.1",
-    "eslint-config-prettier": "^8.5.0",
-    "node-env-run": "^4.0.2",
-    "postcss": "^8.4.17",
-    "prettier": "^2.7.1",
-    "prettier-plugin-tailwindcss": "^0.1.13",
-    "tailwindcss": "^3.1.8",
-    "typescript": "^4.8.4"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3"
   }
 }
