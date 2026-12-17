@@ -1,8 +1,10 @@
+import { Fragment } from 'react'
 import {
   legacyVideoTarget,
   getAllYouTubeVideoSlugs,
   getYouTubeVideoData,
 } from '../../../../lib/videos'
+import Chapter from './Chapter'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { alternates, type Lang } from '../../../../lib/locale'
@@ -31,6 +33,8 @@ export default async function Video({ params }: Props) {
       <p>{lang === 'es' ? 'Video en español' : 'Video in Spanish'}</p>
       <h1 lang="es">{v.title}</h1>
       <iframe
+        id="video-player"
+        allow="autoplay"
         title={v.title}
         src={'https://www.youtube-nocookie.com/embed/' + v.id}
         allowFullScreen
@@ -42,15 +46,32 @@ export default async function Video({ params }: Props) {
         </Link>
       ))}
       <p lang="es" style={{ whiteSpace: 'pre-wrap' }}>
-        {v.description.split(/(https?:\/\/\S+)/).map((s, i) =>
-          i % 2 ? (
-            <a key={i} href={s}>
-              {s}
-            </a>
-          ) : (
-            s
-          ),
-        )}
+        {v.description.split(/(\n)/).map((line, index) => {
+          const chapter =
+            /^([ \t]*(?:[-*•][ \t]*)?)((?:\d+:[0-5]\d|\d+):[0-5]\d)(?=\s+\S)/.exec(
+              line,
+            )
+          const rest = chapter ? line.slice(chapter[0].length) : line
+          return (
+            <Fragment key={index}>
+              {chapter && (
+                <>
+                  {chapter[1]}
+                  <Chapter time={chapter[2]} />
+                </>
+              )}
+              {rest.split(/(https?:\/\/\S+)/).map((s, i) =>
+                i % 2 ? (
+                  <a key={i} href={s}>
+                    {s}
+                  </a>
+                ) : (
+                  s
+                ),
+              )}
+            </Fragment>
+          )
+        })}
       </p>
     </article>
   )
