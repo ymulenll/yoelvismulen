@@ -8,10 +8,16 @@ export default function Chapter({ time }: { time: string }) {
     const seconds = time
       .split(':')
       .reduce((sum, part) => sum * 60 + Number(part), 0)
-    const url = new URL(player.src)
-    url.searchParams.set('start', String(seconds))
-    url.searchParams.set('autoplay', '1')
-    player.src = url.href
+    // Keep the same player and playback session across chapter changes.
+    const origin = new URL(player.src).origin
+    function command(func: string, args: (number | boolean)[] = []) {
+      player?.contentWindow?.postMessage(
+        JSON.stringify({ event: 'command', func, args }),
+        origin,
+      )
+    }
+    command('seekTo', [seconds, true])
+    command('playVideo')
     player.scrollIntoView({ block: 'nearest' })
   }
 

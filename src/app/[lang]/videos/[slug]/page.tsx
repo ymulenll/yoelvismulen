@@ -36,7 +36,7 @@ export default async function Video({ params }: Props) {
         id="video-player"
         allow="autoplay"
         title={v.title}
-        src={'https://www.youtube-nocookie.com/embed/' + v.id}
+        src={`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&playsinline=1`}
         allowFullScreen
       />
       {v.descriptionTags.map((t) => (
